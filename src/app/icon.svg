@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 920" width="100%" height="100%">
+  <!-- Background Biru Tua -->
+  <rect width="1000" height="920" fill="#071930" />
+
+  <!-- Badan Utama Burung Hantu -->
+  <path d="M 493,0 
+           L 1000,0 
+           L 1000,495 
+           L 650,804 
+           C 642,811 636,805 640,795 
+           L 676,720 
+           L 620,812 
+           C 612,822 602,818 602,804 
+           L 590,603 
+           C 540,545 488,498 435,453 
+           L 214,471 
+           C 200,472 196,462 206,454 
+           L 306,395 
+           L 240,425 
+           C 228,430 222,422 230,410 
+           Z" fill="#689db6" />
+
+  <!-- Bagian Perut Biru Muda (Pojok Kanan Atas) -->
+  <path d="M 765,0 
+           L 1000,0 
+           L 1000,215 
+           C 875,210 780,120 765,0 Z" fill="#b5d2e0" />
+
+  <!-- Motif Segitiga Kecil pada Perut -->
+  <g fill="#689db6">
+    <polygon points="822,12 846,6 836,28" />
+    <polygon points="808,58 832,52 822,74" />
+    <polygon points="868,42 892,36 882,58" />
+    <polygon points="925,18 949,12 939,34" />
+    <polygon points="865,102 889,96 879,118" />
+    <polygon points="926,82 950,76 940,98" />
+    <polygon points="978,58 1000,53 992,74" />
+    <polygon points="910,148 934,142 924,164" />
+    <polygon points="972,122 996,116 986,138" />
+    <polygon points="962,174 986,168 976,190" />
+  </g>
+
+  <!-- Garis Alis / Telinga Cokelat -->
+  <path d="M 303,308 
+           L 496,468 
+           C 504,475 494,490 484,483 
+           L 312,348 
+           L 292,352 
+           C 282,354 276,344 282,334 
+           L 295,310 
+           C 297,306 300,306 303,308 Z" fill="#644536" />
+
+  <path d="M 568,528 
+           L 748,688 
+           C 752,692 752,696 748,700 
+           L 726,718 
+           C 718,724 708,718 712,708 
+           L 716,690 
+           L 556,544 
+           C 546,535 558,520 568,528 Z" fill="#644536" />
+
+  <!-- Bingkai Kacamata -->
+  <g fill="#156589">
+    <rect x="372" y="68" width="65" height="34" rx="4" transform="rotate(42.6 404 85)" />
+    <rect x="902" y="560" width="65" height="34" rx="4" transform="rotate(42.6 934 577)" />
+    <circle cx="548" cy="223" r="172" />
+    <circle cx="788" cy="444" r="172" />
+  </g>
+
+  <!-- Bola Mata Putih -->
+  <circle cx="548" cy="223" r="146" fill="#f4f9fc" />
+  <circle cx="788" cy="444" r="146" fill="#f4f9fc" />
+
+  <!-- Pupil Mata Cokelat & Pantulan Cahaya Putih -->
+  <circle cx="582" cy="246" r="62" fill="#644536" />
+  <circle cx="547" cy="262" r="24" fill="#f4f9fc" />
+
+  <circle cx="795" cy="472" r="62" fill="#644536" />
+  <circle cx="760" cy="488" r="24" fill="#f4f9fc" />
+
+  <!-- Paruh Oranye -->
+  <path d="M 722,226 
+           Q 710,218 724,210 
+           L 792,184 
+           Q 808,178 806,196 
+           L 796,272 
+           Q 794,288 780,276 Z" fill="#f58233" />
+</svg>
