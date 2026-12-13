@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const result = await syncUserData(user.id);
+  const result = await syncUserData(user.id, { sendPush: false });
   if (!result.success) {
     if (wantsJson) {
       return NextResponse.json({ error: result.message }, { status: 500 });
