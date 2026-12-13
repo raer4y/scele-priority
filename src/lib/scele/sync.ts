@@ -12,6 +12,7 @@ import { decryptToken } from "@/lib/crypto/token";
 import { SceleClient } from "./client";
 import {
   checkAndSendTaskNotifications,
+  NotificationBatch,
   NewTaskAlert,
   DeadlineChangeAlert,
   NewGradeAlert,
@@ -22,10 +23,16 @@ import { diffGradeItems } from "./grade-diff";
 import { eq } from "drizzle-orm";
 import crypto from "crypto";
 
+export interface SyncOptions {
+  sendPush?: boolean;
+  skipMaterials?: boolean;
+}
+
 export interface SyncResult {
   success: boolean;
   message: string;
   diagnostics?: Record<string, "ok" | "denied">;
+  notificationBatch?: NotificationBatch;
 }
 
 const userSyncLocks = new Set<string>();
@@ -68,7 +75,7 @@ function normalizeTitle(str: string): string {
  * 4. Sync grades (diffing for new grade push alerts) and news forum announcements
  * 5. Dispatch humanized push notifications
  */
-export async function syncUserData(userId: string): Promise<SyncResult> {
+export async function syncUserData(userId: string, options: SyncOptions = {}): Promise<SyncResult> {
   if (userSyncLocks.has(userId)) {
     return { success: false, message: "Sync is already in progress for this account." };
   }
@@ -245,7 +252,7 @@ export async function syncUserData(userId: string): Promise<SyncResult> {
                 }
 
                 // Index course materials for quick search
-                if (materialMods.has(mod.modname) && modUrl) {
+                if (!options.skipMaterials && materialMods.has(mod.modname) && modUrl) {
                   await db
                     .insert(courseMaterials)
                     .values({
@@ -430,6 +437,25 @@ export async function syncUserData(userId: string): Promise<SyncResult> {
             }
           }
 
+          const sameDue =
+            (existingTask.dueAt ? new Date(existingTask.dueAt).getTime() : null) ===
+            (dueAt ? dueAt.getTime() : null);
+          const sameCutoff =
+            (existingTask.cutoffAt ? new Date(existingTask.cutoffAt).getTime() : null) ===
+            (cutoffAt ? cutoffAt.getTime() : null);
+          if (
+            existingTask.title === assign.name &&
+            sameDue &&
+            sameCutoff &&
+            existingTask.externalUrl === externalUrl &&
+            existingTask.submitted === isSubmitted &&
+            existingTask.graded === isGraded &&
+            existingTask.acceptsLate === acceptsLate &&
+            existingTask.archivedState === newArchivedState
+          ) {
+            continue;
+          }
+
           await db
             .update(tasks)
             .set({
@@ -561,6 +587,20 @@ export async function syncUserData(userId: string): Promise<SyncResult> {
             }
           }
 
+          const sameQuizDue =
+            (existingQuiz.dueAt ? new Date(existingQuiz.dueAt).getTime() : null) ===
+            (dueAt ? dueAt.getTime() : null);
+          if (
+            existingQuiz.title === q.name &&
+            sameQuizDue &&
+            existingQuiz.externalUrl === externalUrl &&
+            existingQuiz.submitted === isSubmitted &&
+            existingQuiz.archivedState === newArchivedState &&
+            (existingQuiz.timeLimitMinutes ?? null) === timeLimitMinutes
+          ) {
+            continue;
+          }
+
           await db
             .update(tasks)
             .set({
@@ -632,6 +672,21 @@ export async function syncUserData(userId: string): Promise<SyncResult> {
             updatedAt: new Date(),
           });
         } else {
+          const nextEventArchived =
+            existingEventTask.archivedState === "manual" ? "manual" : isSubmitted ? "auto" : "none";
+          const sameEventDue =
+            (existingEventTask.dueAt ? new Date(existingEventTask.dueAt).getTime() : null) ===
+            (dueAt ? dueAt.getTime() : null);
+          if (
+            existingEventTask.title === ev.name &&
+            sameEventDue &&
+            existingEventTask.externalUrl === externalUrl &&
+            existingEventTask.submitted === isSubmitted &&
+            existingEventTask.archivedState === nextEventArchived
+          ) {
+            continue;
+          }
+
           await db
             .update(tasks)
             .set({
@@ -640,7 +695,7 @@ export async function syncUserData(userId: string): Promise<SyncResult> {
               externalUrl,
               description,
               submitted: isSubmitted,
-              archivedState: existingEventTask.archivedState === "manual" ? "manual" : isSubmitted ? "auto" : "none",
+              archivedState: nextEventArchived,
               updatedAt: new Date(),
             })
             .where(eq(tasks.id, existingEventTask.id));
@@ -776,22 +831,27 @@ export async function syncUserData(userId: string): Promise<SyncResult> {
       })
       .where(eq(sceleConnections.userId, userId));
 
-    // 9. Dispatch humanized push notifications
-    try {
-      await checkAndSendTaskNotifications(userId, {
-        newTasks: newlyCreatedTasks,
-        deadlineChanges,
-        newGrades,
-        newAnnouncements,
-      });
-    } catch (pushErr) {
-      console.error("Push notification dispatch error during sync:", pushErr);
+    const notificationBatch: NotificationBatch = {
+      newTasks: newlyCreatedTasks,
+      deadlineChanges,
+      newGrades,
+      newAnnouncements,
+    };
+
+    // 9. Dispatch humanized push notifications only when explicitly requested (e.g. cron)
+    if (options.sendPush) {
+      try {
+        await checkAndSendTaskNotifications(userId, notificationBatch);
+      } catch (pushErr) {
+        console.error("Push notification dispatch error during sync:", pushErr);
+      }
     }
 
     return {
       success: true,
       message: "Sync completed successfully.",
       diagnostics,
+      notificationBatch,
     };
   } finally {
     userSyncLocks.delete(userId);
