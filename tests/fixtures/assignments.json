@@ -1,0 +1,24 @@
+{
+  "courses": [
+    {
+      "id": 101,
+      "fullname": "Dasar-Dasar Pemrograman (Gasal 2026/2027)",
+      "assignments": [
+        {
+          "id": 1001,
+          "course": 101,
+          "name": "Tugas 1: Python Basics",
+          "duedate": 1790000000,
+          "cutoffdate": 1790100000
+        },
+        {
+          "id": 1002,
+          "course": 101,
+          "name": "Tugas 2: Recursion",
+          "duedate": 1795000000,
+          "cutoffdate": 1795100000
+        }
+      ]
+    }
+  ]
+}

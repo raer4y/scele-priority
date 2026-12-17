@@ -1,0 +1,33 @@
+{
+  "usergrades": [
+    {
+      "courseid": 101,
+      "gradeitems": [
+        {
+          "id": 1,
+          "itemname": "Tugas 1",
+          "itemtype": "mod",
+          "gradeformatted": "90.00",
+          "graderaw": 90,
+          "grademin": 0,
+          "grademax": 100,
+          "percentageformatted": "90.00 %",
+          "weightformatted": "20.00 %",
+          "weightraw": 20
+        },
+        {
+          "id": 2,
+          "itemname": "Course total",
+          "itemtype": "course",
+          "gradeformatted": "88.50",
+          "graderaw": 88.5,
+          "grademin": 0,
+          "grademax": 100,
+          "percentageformatted": "88.50 %",
+          "weightformatted": "100.00 %",
+          "weightraw": 100
+        }
+      ]
+    }
+  ]
+}
