@@ -1,0 +1,12 @@
+{
+  "grades": [
+    {
+      "courseid": 101,
+      "grade": "88.50"
+    },
+    {
+      "courseid": 102,
+      "grade": "92.00"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": 101,
+    "shortname": "CS101",
+    "fullname": "Dasar-Dasar Pemrograman (Gasal 2026/2027)",
+    "visible": 1,
+    "startdate": 1788000000,
+    "enddate": 1800000000
+  },
+  {
+    "id": 102,
+    "shortname": "CS102",
+    "fullname": "Struktur Data & Algoritma (Gasal 2026/2027)",
+    "visible": 1,
+    "startdate": 1788000000,
+    "enddate": 1800000000
+  },
+  {
+    "id": 103,
+    "shortname": "CS100",
+    "fullname": "Pengantar Sistem Digital (Gasal 2024/2025)",
+    "visible": 1,
+    "startdate": 1720000000,
+    "enddate": 1730000000
+  }
+]
